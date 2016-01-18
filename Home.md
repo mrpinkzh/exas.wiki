@@ -8,8 +8,11 @@ dojo { name = "Red Dragon Dojo",
        master = ninja { name = "Kakashi",
                         age = 26 } }
 ```
-When we test the service method we basically can take three approaches:
-* Writing a unit test for each property of a object graph.
+When we test the service method we basically can take two approaches:
+* Writing a unit test for each property of a object graph
+* Asserting multiple properties in each test
+
+## Unit test per property
 ```
 [Test]
 public void FindDojo_WithKakashi_ShouldReturnDojoWithNameRedDragonDojo()
@@ -30,3 +33,39 @@ public void FindDojo_WithKakashi_ShouldReturnDojoWith26YearOldOwner()
 }
 ```
 I usually went this approach when testing bigger object graphs, because it provides the most information when failing. On the other hand, it's a whole load of work to implement all these tests.
+
+## Multiple assertion per test
+```
+[Test]
+public void FindDojo_WithKakashi_ShouldReturnRedDragonDojo()
+{
+   // act
+   var result = service.FindDojo("Kakashi");
+
+   // assert
+   Assert.AreEqual("Red Dragon Dojo", result.Name);
+   Assert.AreEqual(26, result.Master.Age);
+}
+```
+With this approach it takes less time to write the unit test. However, when the test fails because Kakashi go one year older, all we get is the following message:
+```
+Expected: 26
+Actual: 27
+```
+When having bigger object graphs, especially in integration test environments, the information provided by the test can save a huge amount of time.
+
+## The exas way
+The same unit test written with Extended Assertions looks like this:
+```
+[Test]
+public void FindDojo_WithKakashi_ShouldReturnRedDragonDojo()
+{
+   // act
+   var result = service.FindDojo("Kakashi");
+
+   // assert
+   result.ExAssert(r => r.Property(x => x.Name)  .IsEqualTo("Red Dragon Dojo")
+                         .Property(x => x.Master).Fulfills(n => n.Property(x => x.Name).IsEqualTo("Kakashi")
+                                                                 .Property(x => x.Age) .IsEqualTo(26)));
+}
+```
