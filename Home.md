@@ -53,6 +53,7 @@ Expected: 26
 Actual: 27
 ```
 When having bigger object graphs, especially in integration test environments, the information provided by the test can save a huge amount of time.
+The second problem with this test: if the first assertion fails, the second one never gets executed.
 
 ## The exas way
 The same unit test written with Extended Assertions looks like this:
@@ -69,3 +70,11 @@ public void FindDojo_WithKakashi_ShouldReturnRedDragonDojo()
                                                                  .Property(x => x.Age) .IsEqualTo(26)));
 }
 ```
+There is certainly more code to write in this test. Do we get some benefit out of that?
+Let's look at the exception message, if Kakashi got a year older:
+```
+Dojo: ( )Name   = "Red Dragon Dojo"          (expected: "Red Dragon Dojo")
+      (X)Master = Ninja: ( )Name = "Kakashi" (expected: "Kakashi")
+                         (X)Age  = 27        (expected: 26)
+```
+The error message provided by Extended Assertions shows us each checked value, nicely formated.
