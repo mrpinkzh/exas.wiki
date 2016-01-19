@@ -5,13 +5,13 @@ Extended Assertions comes with a set of built in assertions.
 The assertions `IsNotNull()`, `IsNull()` and `IsEqualTo(int)` are applicable to each reference type.
 ```
 dojo.ExAssert(d => d.Property(x => x.Name)  .IsNotNull()
-				   d.Property(x => x.Master).FullFills(n => n.Property(x => x.Name).IsNull()
-														     .Property(x => x.Age) .IsEqualTo(109)));
+                   d.Property(x => x.Master).FullFills(n => n.Property(x => x.Name).IsNull()
+                                                             .Property(x => x.Age) .IsEqualTo(109)));
 ```
 ```
-Dojo: ( )Name   = 'Takahashis Dojo'			   (expected: not null)
-	  (X)Master = Ninja: (X)Name = 'Takahashi' (expected: null)
-						 (X)Age  = 26		   (expected: 109)
+Dojo: ( )Name   = 'Takahashis Dojo'            (expected: not null)
+      (X)Master = Ninja: (X)Name = 'Takahashi' (expected: null)
+                         (X)Age  = 26          (expected: 109)
 ```
 
 ## Boolean assertions
@@ -19,7 +19,7 @@ In addition to the built in `IsEqualTo(true)` and `IsEqualTo(false)` it is possi
 assertions `IsTrue()` and `IsFalse()`.
 ```
 naruto.ExAssert(n => n.Property(x => x.HasWeapon()).IsTrue()
-		 			  .Property(x => x.IsFemale)   .IsFalse());
+                      .Property(x => x.IsFemale)   .IsFalse());
 ```
 ```
 Ninja: ( )HasWeapon() = True  (expected: True)
@@ -37,4 +37,20 @@ naruto.ExAssert(n => n.Property(x => x.Age).IsBiggerThan(25)
 Ninja: ( )Age = 26 (expected: bigger than 25)
        ( )Age = 26 (expected: smaller than 27)
        ( )Age = 26 (expected: between 25 and 27)
-```       
+```
+
+### Timespan assertions
+```
+workdayNinja.ExAssert(n => n.Propery(x => x.Name)  .Printout()
+                            .Property(x => x.awake).IsPositive());
+
+asleepNinja.ExAssert(n => n.Property(x => x.Name)  .Printout()
+                           .Property(x => x.awake).IsNegative());
+```
+```
+SleepyNinja: ( )Name = 'Workday Ninja'
+             ( )awake = 08:30:15 (expected: positive)
+
+SleepyNinja: ( )Name = 'Asleep Ninja'
+             ( )awake = -04:15:45 (expected: negative)
+```
