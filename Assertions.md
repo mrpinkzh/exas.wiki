@@ -26,7 +26,7 @@ Ninja: ( )HasWeapon() = True  (expected: True)
        ( )IsFemale    = False (expected: False)
 ```
 
-### Integer assertions
+## Integer assertions
 Beside the already covered `IsEqualTo(int)` assertion the following exist:
 ```
 naruto.ExAssert(n => n.Property(x => x.Age).IsBiggerThan(25)
@@ -39,7 +39,7 @@ Ninja: ( )Age = 26 (expected: bigger than 25)
        ( )Age = 26 (expected: between 25 and 27)
 ```
 
-### Timespan assertions
+## Timespan assertions
 ```
 workdayNinja.ExAssert(n => n.Propery(x => x.Name)  .Printout()
                             .Property(x => x.awake).IsPositive());
