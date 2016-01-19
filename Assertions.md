@@ -40,6 +40,7 @@ Ninja: ( )Age = 26 (expected: bigger than 25)
 ```
 
 ## Timespan assertions
+is-positive / is-negative
 ```
 workdayNinja.ExAssert(n => n.Property(x => x.Name)  .Printout()
                             .Property(x => x.awake).IsPositive());
@@ -54,6 +55,7 @@ SleepyNinja: ( )Name = 'Workday Ninja'
 SleepyNinja: ( )Name = 'Asleep Ninja'
              ( )awake = -04:15:45      (expected: negative)
 ```
+is-not-equal
 ```
 workdayNinja.ExAssert(n => n.Property(x => x.awake).IsNotEqualTo(WorkDay());
 
