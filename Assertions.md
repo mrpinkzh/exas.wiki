@@ -60,3 +60,10 @@ is-not-equal
 workdayNinja.ExAssert(n => n.Property(x => x.awake).IsNotEqualTo(WorkDay());
 
 => SleepyNinja: (X)awake = 08:30:15 (expected: not 08:30:15)
+```
+is-close-to
+```
+workdayNinja.ExAssert(n => n.Property(x => x.awake).IsCloseTo(WorkDay(), 3.Hours());
+
+=> SleepyNinja: ( )awake = 08:30:15 (expected: between 05:30:15 and 11:30:15)
+```
