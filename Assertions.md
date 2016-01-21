@@ -26,17 +26,17 @@ Ninja: ( )HasWeapon() = True  (expected: True)
        ( )IsFemale    = False (expected: False)
 ```
 
-## Integer assertions
-Beside the already covered `IsEqualTo(int)` assertion the following exist:
+## Numbers assertions
+Beside the already covered `IsEqualTo(IComparable)` assertion the following exist:
 ```
-naruto.ExAssert(n => n.Property(x => x.Age).IsBiggerThan(25)
-                      .Property(x => x.Age).IsSmallerThan(27)
-                      .Property(x => x.Age).IsInRange(25, 27));
+naruto.ExAssert(n => n.Property(x => x.Age)       .IsBiggerThan(25)
+                      .Property(x => x.SkillValue).IsSmallerThan(137.5)
+                      .Property(x => x.Age)       .IsInRange(25, 27));
 ```
 ```
-Ninja: ( )Age = 26 (expected: bigger than 25)
-       ( )Age = 26 (expected: smaller than 27)
-       ( )Age = 26 (expected: between 25 and 27)
+Ninja: ( )Age        = 26   (expected: bigger than 25)
+       ( )SkillValue = 65.4 (expected: smaller than 137.5)
+       ( )Age        = 26   (expected: between 25 and 27)
 ```
 
 ## Timespan assertions
