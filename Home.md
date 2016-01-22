@@ -65,9 +65,9 @@ public void FindDojo_WithKakashi_ShouldReturnRedDragonDojo()
    var result = service.FindDojo("Kakashi");
 
    // assert
-   result.ExAssert(r => r.Property(x => x.Name)  .IsEqualTo("Red Dragon Dojo")
-                         .Property(x => x.Master).Fulfills(n => n.Property(x => x.Name).IsEqualTo("Kakashi")
-                                                                 .Property(x => x.Age) .IsEqualTo(26)));
+   result.ExAssert(r => r.Member(x => x.Name)  .IsEqualTo("Red Dragon Dojo")
+                         .Member(x => x.Master).Fulfills(n => n.Member(x => x.Name).IsEqualTo("Kakashi")
+                                                               .Member(x => x.Age) .IsEqualTo(26)));
 }
 ```
 There is certainly more code to write in this test. Do we get some benefit out of that?
