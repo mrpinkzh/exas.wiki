@@ -1,7 +1,11 @@
 The following assertions are provided for strings:
 
-## Contains
-* ContainsAssertion
+## Contains(string member)
+... uses the ContainAssertions which are call the method 
+```csharp
+givenString.Contains(expectedString)
+```
+to verify the expected string is part of the givenString
 
 ## DoesntContain
 * ContainsNotAssertion
