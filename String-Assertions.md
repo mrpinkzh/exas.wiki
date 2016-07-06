@@ -1,17 +1,37 @@
 The following assertions are provided for strings:
 
 ## Contains(string member)
-... uses the ContainAssertions which are call the method 
+... uses the ContainAssertions
+
+### call example
+ 
 ```csharp
-givenString.Contains(expectedString)
+// assert
+   result.ExAssert(r => r.Member(x => x.Name).Contains("Red Dragon"));
 ```
-to verify the expected string is part of the givenString
+to verify that "ed D" is is part of the result.Name
 
 ## DoesntContain
-* ContainsNotAssertion
+... uses ContainsNotAssertion
+
+### call example
+
+```csharp
+// assert
+   result.ExAssert(r => r.Member(x => x.Name).DoesntContain("aro"));
+```
+to verify if the expected string does not contain "aro".
 
 ## DoesntEndWith  
-* EndsNotWithAssertion
+... uses EndsNotWithAssertion
+
+### call example
+
+```csharp
+// assert
+   result.ExAssert(r => r.Member(x => x.Name).DoesntEndWith("ending"));
+```
+to verify if the expected has a the end the "ending".
 
 ## EndsWith
 * EndsWithAssertion
