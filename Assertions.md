@@ -29,13 +29,13 @@ Ninja: ( )HasWeapon() = True  (expected: True)
 ## Numbers assertions
 Beside the already covered `IsEqualTo(IComparable)` assertion the following exist:
 ```
-naruto.ExAssert(n => n.Member(x => x.Age)       .IsBiggerThan(25)
-                      .Member(x => x.SkillValue).IsSmallerThan(137.5)
+naruto.ExAssert(n => n.Member(x => x.Age)       .IsGreaterThan(25)
+                      .Member(x => x.SkillValue).IsLessThan(137.5)
                       .Member(x => x.Age)       .IsInRange(25, 27));
 ```
 ```
-Ninja: ( )Age        = 26   (expected: bigger than 25)
-       ( )SkillValue = 65.4 (expected: smaller than 137.5)
+Ninja: ( )Age        = 26   (expected: greater than 25)
+       ( )SkillValue = 65.4 (expected: less than 137.5)
        ( )Age        = 26   (expected: between 25 and 27)
 ```
 
