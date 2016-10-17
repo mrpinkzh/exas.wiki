@@ -1,65 +1,26 @@
-The following assertions are provided for strings:
+exas provides some specific assertions to check for string values.
 
-## IsNull
-```
-dojo.ExAssert(d => d.Member(x => x.Name).IsNull());
-```
-Asserts if the specified member is null.
-```
-Dojo: (X)Name = 'Red Dragon Dojo' (expected: null)
-```
-Uses [IsNullAssertion](https://github.com/mrpinkzh/exas/blob/master/src/ExAs/Assertions/MemberAssertions/Strings/IsNullAssertion.cs)
-
-## Contains(string member)
-... uses the ContainAssertions
-
-### call example
- 
+## Overview
 ```csharp
-// assert
-   result.ExAssert(r => r.Member(x => x.Name).Contains("Red Dragon"));
+dojo.ExAssert(d => d.Member(x => x.Name).IsEmpty()
+                    .Member(x => x.Name).IsNotEmpty()
+                    .Member(x => x.Name).HasLength(4)
+                    .Member(x => x.Name).StartsWith("Red Dragon")
+                    .Member(x => x.Name).EndsWith("Dojo")
+                    .Member(x => x.Name).DoesntStartWith("Red Dragon")
+                    .Member(x => x.Name).DoesntEndWith("Dojo")
+                    .Member(x => x.Name).Contains("Dragon")
+                    .Member(x => x.Name).DoesntContain("Dragon"));
 ```
-to verify that "ed D" is is part of the result.Name
-
-## DoesntContain
-... uses ContainsNotAssertion
-
-### call example
-
-```csharp
-// assert
-   result.ExAssert(r => r.Member(x => x.Name).DoesntContain("aro"));
 ```
-to verify if the expected string does not contain "aro".
-
-## DoesntEndWith  
-... uses EndsNotWithAssertion
-
-### call example
-
-```csharp
-// assert
-   result.ExAssert(r => r.Member(x => x.Name).DoesntEndWith("ending"));
+Dojo: (X)Name = 'Red Dragon Dojo' (expected: empty string)
+      ( )Name = 'Red Dragon Dojo' (expected: not empty)
+      (X)Name = 'Red Dragon Dojo' (expected: length 4)
+      ( )Name = 'Red Dragon Dojo' (expected: starts with 'Red Dragon')
+      ( )Name = 'Red Dragon Dojo' (expected: ends with 'Dojo')
+      (X)Name = 'Red Dragon Dojo' (expected: doesn't start with 'Red Dragon')
+      (X)Name = 'Red Dragon Dojo' (expected: doesn't end with 'Dojo')
+      ( )Name = 'Red Dragon Dojo' (expected: contains 'Dragon')
+      (X)Name = 'Red Dragon Dojo' (expected: doesn't contain 'Dragon')
 ```
-to verify if the expected has a the end the "ending".
-
-## EndsWith
-* EndsWithAssertion
-
-## IsEqualTo
-* EqualAssertion
-
-## HasLength
-* HasLengthAssertion
-
-## IsEmpty
-* IsEmptyAssertion
-
-## IsNotEmpty
-* IsNotEmptyAssertion
-
-## DoesntStartWith
-* StartsNotWithAssertion
-
-## StartsWith
-* StartsWithAssertion
+All of them should be quit intuitive to understand.
