@@ -1,5 +1,15 @@
 The following assertions are provided for strings:
 
+## IsNull
+```
+dojo.ExAssert(d => d.Member(x => x.Name).IsNull());
+```
+Asserts if the specified member is null.
+```
+Dojo: (X)Name = 'Red Dragon Dojo' (expected: null)
+```
+Uses [IsNullAssertion](https://github.com/mrpinkzh/exas/blob/master/src/ExAs/Assertions/MemberAssertions/Strings/IsNullAssertion.cs)
+
 ## Contains(string member)
 ... uses the ContainAssertions
 
@@ -47,9 +57,6 @@ to verify if the expected has a the end the "ending".
 
 ## IsNotEmpty
 * IsNotEmptyAssertion
-
-## IsNull
-* IsNullAssertion
 
 ## DoesntStartWith
 * StartsNotWithAssertion
